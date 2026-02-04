@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="ابر پروژه مدیریت املاک (آفلاین، رمزنگاری‌شده، مناسب iPhone و iPad)" />
+
+  <!-- iOS PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Saran" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <title>Saran — مدیریت املاک (آفلاین)</title>
+
+  <link rel="modulepreload" href="lib/util.js">
+  <link rel="modulepreload" href="lib/ui.js">
+  <link rel="modulepreload" href="lib/db.js">
+  <link rel="modulepreload" href="lib/crypto.js">
+  <link rel="modulepreload" href="lib/permissions.js">
+  <link rel="modulepreload" href="lib/schema.js">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <noscript>برای اجرای این نرم‌افزار لازم است JavaScript فعال باشد.</noscript>
+
+  <!-- App Shell -->
+  <div id="app">
+    <div id="splash" class="splash">
+      <div class="splash__card">
+        <div class="splash__logo">SR</div>
+        <div class="splash__title">Saran</div>
+        <div class="splash__subtitle">مدیریت املاک — آفلاین و رمزنگاری‌شده</div>
+        <div class="splash__hint">در حال آماده‌سازی…</div>
+      </div>
+    </div>
+
+    <header id="topbar" class="topbar hidden">
+      <button id="btnBack" class="icon-btn" title="بازگشت" aria-label="بازگشت">
+        <span class="icon">‹</span>
+      </button>
+
+      <div class="topbar__title">
+        <div id="pageTitle" class="topbar__titleMain">Saran</div>
+        <div id="pageSubtitle" class="topbar__titleSub"></div>
+      </div>
+
+      <button id="btnMenu" class="icon-btn" title="منو" aria-label="منو">
+        <span class="icon">☰</span>
+      </button>
+    </header>
+
+    <main id="main" class="main"></main>
+
+    <nav id="bottombar" class="bottombar hidden" aria-label="ناوبری پایین">
+      <a class="tab" href="#/home" data-tab="home">
+        <span class="tab__icon">⌂</span>
+        <span class="tab__label">خانه</span>
+      </a>
+      <a class="tab" href="#/properties" data-tab="properties">
+        <span class="tab__icon">🏢</span>
+        <span class="tab__label">املاک</span>
+      </a>
+      <a class="tab" href="#/customers" data-tab="customers">
+        <span class="tab__icon">👤</span>
+        <span class="tab__label">مشتریان</span>
+      </a>
+      <a class="tab" href="#/more" data-tab="more">
+        <span class="tab__icon">⋯</span>
+        <span class="tab__label">بیشتر</span>
+      </a>
+    </nav>
+
+    <!-- Drawer -->
+    <div id="drawerOverlay" class="overlay hidden"></div>
+    <aside id="drawer" class="drawer hidden" aria-label="منوی کناری">
+      <div class="drawer__header">
+        <div class="drawer__title">Saran</div>
+        <div id="drawerUser" class="drawer__user"></div>
+      </div>
+      <div class="drawer__content">
+        <a class="drawer__item" href="#/home">داشبورد</a>
+        <a class="drawer__item" href="#/properties">املاک</a>
+        <a class="drawer__item" href="#/customers">مشتریان</a>
+        <div class="drawer__sep"></div>
+        <a class="drawer__item" href="#/backup">پشتیبان‌گیری</a>
+        <a class="drawer__item admin-only" href="#/users">مدیریت کاربران</a>
+        <a class="drawer__item admin-only" href="#/activity">گزارش فعالیت</a>
+        <div class="drawer__sep"></div>
+        <a class="drawer__item" href="#/settings">تنظیمات</a>
+        <button id="btnLogout" class="drawer__item danger">خروج</button>
+      </div>
+      <div class="drawer__footer">
+        <div class="muted">نسخه PWA آفلاین — رمزنگاری کامل</div>
+      </div>
+    </aside>
+
+    <!-- Modal -->
+    <div id="modalOverlay" class="modalOverlay hidden"></div>
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true"></div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
